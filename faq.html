@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FAQ — Мой онлайн‑магазин</title>
+    <style>
+      :root {
+        --color-bg: #f5f7fa;
+        --color-bg-card: #ffffff;
+        --color-primary: #3b5998;
+        --color-text: #1a1a1a;
+        --color-text-muted: #666;
+        --color-footer: #222;
+        --space-unit: 8px;
+        --font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        padding: 0;
+        background: var(--color-bg);
+        color: var(--color-text);
+        font-family: var(--font-family);
+        line-height: 1.6;
+      }
+
+      header {
+        background: var(--color-primary);
+        color: #fff;
+        padding: calc(var(--space-unit) * 2) calc(var(--space-unit) * 3);
+      }
+
+      h1 {
+        margin: 0 0 calc(var(--space-unit) * 1.5);
+        font-size: 1.8rem;
+      }
+
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: calc(var(--space-unit) * 2);
+        justify-content: center;
+      }
+
+      nav a {
+        color: #fff;
+        text-decoration: none;
+        font-weight: 600;
+        transition: opacity 0.2s ease;
+      }
+
+      nav a:hover,
+      nav a:focus {
+        opacity: 0.9;
+      }
+
+      main {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: calc(var(--space-unit) * 4);
+      }
+
+      .faq-title {
+        font-size: 2rem;
+        margin-bottom: calc(var(--space-unit) * 4);
+        text-align: center;
+        color: var(--color-primary);
+      }
+
+      .faq-section {
+        margin-bottom: calc(var(--space-unit) * 5);
+      }
+
+      .section-title {
+        font-size: 1.5rem;
+        margin-top: 0;
+        color: var(--color-primary);
+        border-bottom: 2px solid var(--color-primary);
+        padding-bottom: calc(var(--space-unit));
+      }
+
+      .faq-list {
+        list-style: none;
+        padding: 0;
+      }
+
+      .faq-item {
+        background: var(--color-bg-card);
+        margin-bottom: calc(var(--space-unit) * 2);
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+      }
+
+      .faq-question {
+        padding: calc(var(--space-unit) * 2);
+        background: #f9f9f9;
+        font-weight: 600;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .faq-answer {
+        padding: 0 calc(var(--space-unit) * 2);
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease, padding 0.3s ease;
+      }
+
+      .faq-answer.active {
+        padding: calc(var(--space-unit) * 2);
+        max-height: 500px;
+      }
+
+      .toggle-icon {
+        transition: transform 0.3s ease;
+      }
+
+      .faq-item.open .toggle-icon {
+        transform: rotate(180deg);
+      }
+
+      footer {
+        background: var(--color-footer);
+        color: #ccc;
+        text-align: center;
+        padding: calc(var(--space-unit) * 2);
+        margin-top: calc(var(--space-unit) * 6);
+      }
+
+      @media (max-width: 768px) {
+        nav {
+          flex-direction: column;
+          align-items: center;
+          gap: calc(var(--space-unit) * 1);
+        }
+        h1 {
+          font-size: 1.4rem;
+        }
+        .faq-title {
+          font-size: 1.6rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Мой онлайн‑магазин</h1>
+      <nav aria-label="Основное меню">
+        <a href="index.html">Главная</a>
+        <a href="catalog.html">Каталог</a>
+        <a href="about.html">О нас</a>
+        <a href="contact.html">Контакты</a>
+        <a href="blog.html">Блог</a>
+        <a href="faq.html">FAQ</a>
+      </nav>
+    </header>
+
+    <main>
+      <h2 class="faq-title">Часто задаваемые вопросы</h2>
+
+      <!-- Раздел «Доставка» -->
+      <section class="faq-section">
+        <h3 class="section-title">Доставка</h3>
+        <ul class="faq-list">
+          <!-- Вопрос 1 -->
+          <li class="faq-item">
+            <div class="faq-question">
+              <span>Как быстро вы доставляете заказы?</span>
+              <span class="toggle-icon">▼</span>
+            </div>
+            <div class="faq-answer">
+              <p>Срок доставки зависит от вашего местоположения. В пределах города — 1–2 рабочих дня, по области — 2–4 дня, в другие регионы — 3–7 дней.</p>
+            </div>
+          </li>
+
+          <!-- Вопрос 2 -->
+          <li class="faq-item">
+            <div class="faq-question">
+              <span>Сколько стоит доставка?</span>
+              <span class="toggle-icon">▼</span>
+            </div>
+            <div class="faq-answer">
+              <p>Доставка бесплатная при заказе от 5 000 ₽. В остальных случаях — 300  ₽ по городу, 500  ₽ по области, 700  ₽ в другие регионы.</p>
+            </div>
+          </li>
+
+          <!-- Вопрос 3 -->
+          <li class="faq-item">
+            <div class="faq-question">
+              <span>Можно ли выбрать время доставки?</span>
+              <span class="toggle-icon">▼</span>
+            </div>
+            <div class="faq-answer">
+              <p>Да, при оформлении заказа вы можете выбрать удобный временной интервал: с 9:00 до 13:00, с 13:00 до 18:00 или с 18:00 до 21:00.</p>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Раздел «Оплата» -->
+      <section class="faq-section">
+        <h3 class="section-title">Оплата</h3>
+        <ul class="faq-list">
+          <!-- Вопрос 1 -->
+          <li class="faq-item">
+            <div class="faq-question">
+              <span>Какие способы оплаты вы принимаете?</span>
+              <span class="toggle-icon">▼</span>
+            </div>
+            <div class="faq-answer">
+              <p>Мы принимаем: банковские карты (Visa, Mastercard, Мир), электронные кошельки (ЮMoney, Qiwi), наличные при получении (если доступна курьерская доставка).</p>
+            </div>
+          </li>
+
+          <!-- Вопрос 2 -->
+          <li class="faq-item">
+            <div class="faq-question">
+              <span>Безопасно ли платить картой на сайте?</span>
+              <span class="toggle-icon">▼</span>
+            </div>
+            <div class="faq-answer">
+              <p>Да, все платежи защищены протоколом SSL. Данные вашей карты не хранятся на нашем сайте и передаются напрямую в банк.</p>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Раздел «Возврат и обмен» -->
+      <section class="faq-section">
+        <h3 class="section-title">Возврат и обмен</h3>
+        <ul class="faq-list">
+          <!-- Вопрос 1 -->
+          <li class="faq-item">
+            <div class="faq-question">
+              <span>Можно ли вернуть товар?</span>
+              <span class="toggle-icon">▼</span>
+            </div>
+            <div class="faq-answer">
+              <p>Да, вы можете вернуть товар в течение 14 дней, если он не был в употреблении и сохранены все ярлыки и упаковка.</p>
+            </div>
+          </li>
+
+          <!-- Вопрос 2 -->
+          <li class="faq-item">
+            <div class="faq-question">
+              <span>Сколько времени занимает возврат денег?</span>
+              <span class="toggle-icon">▼</span>
+            </div>
+            <div class="faq-answer">
+              <p>После получения товара на складе мы проверяем его в течение 3 рабочих дней. Деньги возвращаются на карту в течение 5–10 рабочих дней.</p>
+            </div>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <footer>
+      &copy; 2026 Мой онлайн‑магазин. Все права защищены.
+    </footer>
+
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+        const questions = document.querySelectorAll('.faq-question');
+
+        questions.forEach(question => {
+          question.addEventListener('click', () => {
+            const item = question.parentElement;
+            const answer = item.querySelector('.faq-answer');
+            const isOpen = item.classList.contains('open');
+
+            // Закрываем все открытые вопросы
+            document.querySelectorAll('.faq-item').forEach(i => {
+              i.classList.remove('open');
+              i.querySelector('.faq-answer').classList.remove('active');
+            });
+
+            if (!isOpen) {
+              item.classList.add('open');
+              answer.classList.add('active');
+            }
+          });
+        });
+      });
+    </script>
+  </body>
+</html>

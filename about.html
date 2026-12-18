@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>О нас — Мой онлайн‑магазин</title>
+    <style>
+      :root {
+        --color-bg: #f5f7fa;
+        --color-bg-card: #ffffff;
+        --color-primary: #3b5998;
+        --color-primary-hover: #2d4373;
+        --color-text: #1a1a1a;
+        --color-text-muted: #666;
+        --color-footer: #222;
+        --space-unit: 8px;
+        --font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        padding: 0;
+        background: var(--color-bg);
+        color: var(--color-text);
+        font-family: var(--font-family);
+        line-height: 1.6;
+      }
+
+      header {
+        background: var(--color-primary);
+        color: #fff;
+        padding: calc(var(--space-unit) * 2) calc(var(--space-unit) * 3);
+      }
+
+      h1 {
+        margin: 0 0 calc(var(--space-unit) * 1.5);
+        font-size: 1.8rem;
+      }
+
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: calc(var(--space-unit) * 2);
+        justify-content: center;
+      }
+
+      nav a {
+        color: #fff;
+        text-decoration: none;
+        font-weight: 600;
+        transition: opacity 0.2s ease;
+      }
+
+      nav a:hover,
+      nav a:focus {
+        opacity: 0.9;
+      }
+
+      main {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: calc(var(--space-unit) * 4);
+      }
+
+      .about-title {
+        font-size: 2rem;
+        margin-bottom: calc(var(--space-unit) * 4);
+        text-align: center;
+        color: var(--color-primary);
+      }
+
+      .section-block {
+        background: var(--color-bg-card);
+        padding: calc(var(--space-unit) * 4);
+        border-radius: 8px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+        margin-bottom: calc(var(--space-unit) * 4);
+      }
+
+      .section-title {
+        font-size: 1.5rem;
+        margin-top: 0;
+        color: var(--color-primary);
+        border-bottom: 2px solid var(--color-primary);
+        padding-bottom: calc(var(--space-unit));
+      }
+
+      .values-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: calc(var(--space-unit) * 3);
+        margin-top: calc(var(--space-unit) * 3);
+      }
+
+      .value-item {
+        padding: calc(var(--space-unit) * 2);
+        background: #f9f9f9;
+        border-radius: 6px;
+      }
+
+      .value-item strong {
+        color: var(--color-primary);
+      }
+
+      .team-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: calc(var(--space-unit) * 3);
+        margin-top: calc(var(--space-unit) * 3);
+      }
+
+      .team-card {
+        text-align: center;
+        background: var(--color-bg-card);
+        padding: calc(var(--space-unit) * 2);
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      }
+
+      .team-photo-placeholder {
+        width: 140px;
+        height: 140px;
+        background-color: #eee;
+        border-radius: 50%;
+        margin: 0 auto calc(var(--space-unit) * 2);
+        display: block;
+      }
+
+      footer {
+        background: var(--color-footer);
+        color: #ccc;
+        text-align: center;
+        padding: calc(var(--space-unit) * 2);
+        margin-top: calc(var(--space-unit) * 6);
+      }
+
+      @media (max-width: 768px) {
+        nav {
+          flex-direction: column;
+          align-items: center;
+          gap: calc(var(--space-unit) * 1);
+        }
+        h1 {
+          font-size: 1.4rem;
+        }
+        .about-title {
+          font-size: 1.6rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Мой онлайн‑магазин</h1>
+      <nav aria-label="Основное меню">
+        <a href="index.html">Главная</a>
+        <a href="catalog.html">Каталог</a>
+        <a href="about.html">О нас</a>
+        <a href="contact.html">Контакты</a>
+        <a href="blog.html">Блог</a>
+        <a href="faq.html">FAQ</a>
+      </nav>
+    </header>
+
+    <main>
+      <h2 class="about-title">О нас</h2>
+
+      <!-- Блок «Кто мы» -->
+      <section class="section-block">
+        <h3 class="section-title">Кто мы</h3>
+        <p>«Мой онлайн‑магазин» — это команда энтузиастов, которая помогает находить качественные товары по честным ценам. Мы работаем с проверенными поставщиками, тщательно отбираем ассортимент и следим за тем, чтобы каждый заказ доставлялся вовремя.</p>
+        <p>Наша миссия — сделать покупки удобными и прозрачными: без лишних сложностей, с понятными описаниями и поддержкой на каждом этапе.</p>
+      </section>
+
+      <!-- Блок «Наши ценности» -->
+      <section class="section-block">
+        <h3 class="section-title">Наши ценности</h3>
+        <div class="values-grid">
+          <div class="value-item">
+            <strong>Качество</strong>
+            <p>Мы не работаем с сомнительными поставщиками и проверяем товары перед добавлением в каталог.</p>
+          </div>
+          <div class="value-item">
+            <strong>Честность</strong>
+            <p>Никаких скрытых платежей и неожиданных доплат — цена на сайте окончательная.</p>
+          </div>
+          <div class="value-item">
+            <strong>Удобство</strong>
+            <p>Простой поиск, понятные фильтры и быстрая доставка — всё для вашего комфорта.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Блок «Команда» -->
+      <section class="section-block">
+        <h3 class="section-title">Наша команда</h3>
+        <div class="team-grid">
+          <!-- Сотрудник 1 -->
+          <article class="team-card">
+            <div class="team-photo-placeholder"></div>
+            <h4>Анна Петрова</h4>
+            <p class="product-price" style="color: var(--color-primary); font-weight: normal;">Руководитель отдела закупок</p>
+            <p>Отвечает за отбор поставщиков и контроль качества товаров.</p>
+          </article>
+
+          <!-- Сотрудник 2 -->
+          <article class="team-card">
+            <div class="team-photo-placeholder"></div>
+            <h4>Иван Смирнов</h4>
+            <p class="product-price" style="color: var(--color-primary); font-weight: normal;">Менеджер по работе с клиентами</p>
+            <p>Помогает с выбором товара и сопровождает заказы до доставки.</p>
+          </article>
+
+          <!-- Сотрудник 3 -->
+          <article class="team-card">
+            <div class="team-photo-placeholder"></div>
+            <h4>Елена Козлова</h4>
+            <p class="product-price" style="color: var(--color-primary); font-weight: normal;">Контент‑менеджер</p>
+            <p>Готовит описания товаров, следит за актуальностью карточек.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Блок «Факты о компании» -->
+      <section class="section-block">
+        <h3 class="section-title">Коротко о нас</h3>
+        <ul>
+          <li>Работаем на рынке с 2020 года.</li>
+          <li>Более 1 500 товаров в каталоге.</li>
+          <li>Доставка по всей стране.</li>
+          <li>Поддержка 24/7 в чате и по телефону.</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer>
+      &copy; 2026 Мой онлайн‑магазин. Все права защищены.
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Админ‑панель — База данных</title>
+  <style>
+    :root {
+      --color-bg: #f5f7fa;
+      --color-bg-card: #ffffff;
+      --color-primary: #3b5998;
+      --color-danger: #e74c3c;
+      --color-success: #27ae60;
+      --color-text: #1a1a1a;
+      --space-unit: 8px;
+      --font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--color-bg);
+      color: var(--color-text);
+      font-family: var(--font-family);
+      line-height: 1.5;
+    }
+
+    header {
+      background: var(--color-primary);
+      color: #fff;
+      padding: calc(var(--space-unit) * 2);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .user-info {
+      font-weight: 600;
+    }
+
+    nav {
+      display: flex;
+      gap: calc(var(--space-unit) * 3);
+    }
+
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 500;
+      transition: opacity 0.2s ease;
+    }
+
+    nav a:hover {
+      opacity: 0.9;
+    }
+
+    main {
+      max-width: 1200px;
+      margin: calc(var(--space-unit) * 4) auto;
+      padding: calc(var(--space-unit) * 2);
+    }
+
+    .tabs {
+      display: flex;
+      border-bottom: 2px solid #ddd;
+      margin-bottom: calc(var(--space-unit) * 3);
+    }
+
+    .tab-btn {
+      padding: calc(var(--space-unit)) calc(var(--space-unit) * 2);
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--color-text-muted);
+      border-bottom: 3px solid transparent;
+    }
+
+    .tab-btn.active {
+      color: var(--color-primary);
+      border-bottom-color: var(--color-primary);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: calc(var(--space-unit) * 4);
+    }
+
+    th, td {
+      border: 1px solid #ddd;
+      padding: calc(var(--space-unit));
+      text-align: left;
+    }
+
+    th {
+      background-color: #f9f9f9;
+      font-weight: 600;
+    }
+
+    .actions {
+      display: flex;
+      gap: calc(var(--space-unit));
+    }
+
+    .btn {
+      padding: calc(var(--space-unit)) calc(var(--space-unit) * 2);
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: 500;
+    }
+
+    .btn-primary {
+      background: var(--color-primary);
+      color: white;
+    }
+
+    .btn-danger {
+      background: var(--color-danger);
+      color: white;
+    }
+
+    .btn-success {
+      background: var(--color-success);
+      color: white;
+    }
+
+    .modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.5);
+      display: none;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content {
+      background: white;
+      padding: calc(var(--space-unit) * 4);
+      border-radius: 8px;
+      width: 90%;
+      max-width: 600px;
+    }
+
+    .form-group {
+      margin-bottom: calc(var(--space-unit) * 2);
+    }
+
+    label {
+      display: block;
+      margin-bottom: calc(var(--space-unit) / 2);
+      font-weight: 500;
+    }
+
+    input, select {
+      width: 100%;
+      padding: calc(var(--space-unit));
+      border: 1px solid #ddd;
+      border-radius: 4px;
+    }
+
+    footer {
+      text-align: center;
+      padding: calc(var(--space-unit) * 2);
+      color: var(--color-text-muted);
+    }
+  </style>
+</head>
+<body>
+  <!-- Экран авторизации -->
+  <div id="login-screen">
+    <div style="max-width: 400px; margin: 100px auto; padding: 20px; background: white; border-radius: 8px;">
+      <h2 style="text-align: center;">Вход в админ‑панель</h2>
+      <form id="login-form">
+        <div class="form-group">
+          <label for="login">Логин</label>
+          <input type="text" id="login" required>
+        </div>
+        <div class="form-group">
+          <label for="password">Пароль</label>
+          <input type="password" id="password" required>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Войти</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Основная панель (скрыта до авторизации) -->
+  <div id="admin-panel" style="display: none;">
+    <header>
+      <div>Админ‑панель базы данных</div>
+      <div class="user-info">Администратор: <span id="username-display">admin</span></div>
+      <nav>
+        <a href="#" onclick="showTab('warehouse')">Склад</a>
+        <a href="#" onclick="showTab('cash')">Касса</a>
+        <a href="#" onclick="showTab('accounting')">Бухгалтерия</a>
+        <a href="#" onclick="showTab('clients')">Клиенты</a>
+      </nav>
+    </header>
+
+    <main>
+      <div class="tabs">
+        <button class="tab-btn active" onclick="showTab('warehouse')">Склад</button>
+        <button class="tab-btn" onclick="showTab('cash')">Касса</button>
+        <button class="tab-btn" onclick="showTab('accounting')">Бухгалтерия</button>
+        <button class="tab-btn" onclick="showTab('clients')">Клиенты</button>
+      </div>
+
+      <!-- Таблицы данных -->
+      <div id="warehouse-tab">
+        <h3>База склада</h3>
+        <button class="btn btn-success" onclick="openAddModal('warehouse')">Добавить товар</button>
+        <table id="warehouse-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Название</th>
+              <th>Количество</th>
+              <th>Цена</th>
+              <th>Действия</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Данные будут добавляться через JS -->
+          </tbody>
+        </table>
+      </div>
+
+      <div id="cash-tab" style="display: none;">
+        <h3>Кассовые операции</h3>
+        <button class="btn btn-success" onclick="openAddModal('cash')">Добавить операцию</button>
+        <table id="cash-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Тип</th>
+              <th>Сумма</th>
+              <th>Дата</th>
+              <th>Описание</th>
+              <th>Действия</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <div id="accounting-tab" style="display: none;">
+        <h3>Бухгалтерия</h3>
+        <button class="btn btn-success" onclick="openAddModal('accounting')">Добавить запись</button>
+        <table id="accounting-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Статья</th>
+              <th>Сумма</th>
+              <th>Дата</th>
+              <th>Контрагент</th>
+              <th>Действия</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <div id="clients-tab" style="display: none;">
+        <h3>Клиенты</h3>
+        <button class="btn btn-success" onclick="openAddModal('clients')">Добавить клиента</button>
+        <table id="clients-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Имя</th>
+              <th>Email</th>
+              <th>Телефон</th>
+              <th>Заказы</th>
+              <th>Действия</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </main>
+
+    <!-- Модальное окно добавления/редактирования -->
+    <div id="data-modal" class="modal">
+      <div class="modal-content">
+        <h3 id="modal-title">Добавить запись</h3>
+        <form id="data-form">
+          <!-- Поля формы будут меняться в зависимости от вкладки -->
+        </form>
+        <div style="text-align: right;">
+          <button type="button" class="btn" onclick="closeModal()">Отмена</button>
+          <button type="submit" class="btn btn-primary">Сохранить</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2026 Мой онлайн‑магазин. Все права защищены.
+  </footer>
+
+  <script>
+    // Данные для каждой вкладки (в реальном проекте — из БД)
+    const data = {
+      warehouse: [
+        { id: 1, name: 'Товар 1', quantity: 50, price: 1990 },
+        { id: 2, name: 'Товар 2', quantity: 30, price: 2490 }
+      ],
+      cash: [
+        { id: 1, type: 'Приход', amount: 15000, date: '2023-10-01', description: 'Продажа товара 1' }
+      ],
+      accounting: [
+        { id: 1, article: 'Выручка', amount: 15000, date: '2023-10-01', counterparty: 'Клиент 1' }
+      ],
+      clients: [
+        { id: 1, name: 'Иван Иванов', email: 'ivan@example.com', phone: '+79991234567', orders: 5 }
+      ]
+    };
+
+    // Авторизация
+    document.getElementById('login-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const login = document.getElementById('login').value;
+      const password = document.getElementById('password').value;
+
+      if (login === 'admin' && password === 'admin') {
+        document.getElementById('login-screen').style.display = 'none';
+        document.getElementById('admin-panel').style.display = 'block';
+        document.getElementById('username-display').textContent = login;
+        renderTable('warehouse');
+      } else {
+        alert('Неверные логин или пароль');
+      }
+    });
+
+    // Переключение вкладок
+    function showTab(tabName) {
+      // Скрыть все вкладки
+      document.querySelectorAll('#warehouse-tab, #cash-tab, #accounting-tab, #clients-tab').forEach(el => {
+        el.style.display = 'none';
+      });
+      // Показать выбранную
+      document.getElementById(`${tabName}-tab`).style.display = 'block';
+
+      // Обновить активные кнопки
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+      event.target.classList.add('active');
+
+      renderTable(tabName);
+    }
+
+    // Отображение таблицы
+    function renderTable(tabName) {
+      const tableBody = document.querySelector(`#${tabName}-table tbody`);
+      tableBody.innerHTML = '';
+
+      data[tabName].forEach(item => {
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td>${item.id}</td>
+          <td>${item.name || item.type || item.article || item.name}</td>
+          <td>${item.quantity || item.amount || item.orders}</td>
+          <td>${item.price || item.date || item.email}</td>
+          <td>${item.description || item.counterparty || item.phone || ''}</td>
+          <td class="actions">
+            <button class="btn btn-primary" onclick="editItem('${tabName}', ${item.id})">Редактировать</button>
+            <button class="btn btn-danger" onclick="deleteItem('${tabName}', ${item.id})">Удалить</button>
+          </td>
+        `;
+        tableBody.appendChild(row);
+      });
+    }
+
+    // Открытие модального окна
+    function openAddModal(tabName) {
+      document.getElementById('modal-title').textContent = 'Добавить запись';
+      const form = document.getElementById('data-form');
+      form.innerHTML = getFormFields(tabName);
+      document.getElementById('data-modal').style.display = 'flex';
+      form.onsubmit = function(e) {
+        e.preventDefault();
+        addItem(tabName, new FormData(form));
+        closeModal();
+      };
+    }
+
+    // Закрытие модального окна
+    function closeModal() {
+      document.getElementById('data-modal').style.display = 'none';
+    }
+
+    // Получение полей формы для разных вкладок
+    function getFormFields(tabName) {
+      switch (tabName) {
+        case 'warehouse':
+          return `
+            <div class="form-group"><label>Название</label><input name="name" required></div>
+            <div class="form-group"><label>Количество</label><input type="number" name="quantity" required></div>
+            <div class="form-group"><label>Цена</label><input type="number" step="0.01" name="price" required></div>`;
+        case 'cash':
+          return `
+            <div class="form-group"><label>Тип</label><select name="type" required><option>Приход</option><option>Расход</option></select></div>
+            <div class="form-group"><label>Сумма</label><input type="number" step="0.01" name="amount" required></div>
+            <div class="form-group"><label>Дата</label><input type="date" name="date" required></div>
+            <div class="form-group"><label>Описание</label><input name="description"></div>`;
+        // Аналогично для accounting и clients
+        default: return '';
+      }
+    }
+
+    // Добавление элемента
+    function addItem(tabName, formData) {
+      const newItem = Object.fromEntries(formData);
+      newItem.id = Date.now(); // Временный ID
+      data[tabName].push(newItem);
+      renderTable(tabName);
+    }
+
+    // Редактирование элемента
+    function editItem(tabName, id) {
+      const item = data[tabName].find(i => i.id === id);
+      openAddModal(tabName);
+      // Заполнить форму данными элемента (упрощённо)
+      setTimeout(() => {
+        Object.entries(item).forEach(([key, value]) => {
+          const input = document.querySelector(`[name="${key}"]`);
+          if (input) input.value = value;
+        });
+      }, 1

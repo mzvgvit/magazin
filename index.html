@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Мой онлайн‑магазин</title>
+    <style>
+      :root {
+        --color-bg: #f5f7fa;
+        --color-bg-card: #ffffff;
+        --color-primary: #3b5998;
+        --color-primary-hover: #2d4373;
+        --color-success: #27ae60;
+        --color-danger: #e74c3c;
+        --color-text: #1a1a1a;
+        --color-text-muted: #666;
+        --color-footer: #222;
+        --space-unit: 8px;
+        --font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        padding: 0;
+        background: var(--color-bg);
+        color: var(--color-text);
+        font-family: var(--font-family);
+        line-height: 1.5;
+      }
+
+      header {
+        background: var(--color-primary);
+        color: #fff;
+        padding: calc(var(--space-unit) * 2) calc(var(--space-unit) * 3);
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .header-main {
+        display: flex;
+        align-items: center;
+        gap: calc(var(--space-unit) * 3);
+      }
+
+      h1 {
+        margin: 0;
+        font-size: 1.8rem;
+      }
+
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: calc(var(--space-unit) * 2);
+      }
+
+      nav a {
+        color: #fff;
+        text-decoration: none;
+        font-weight: 600;
+        transition: opacity 0.2s ease;
+      }
+
+      nav a:hover, nav a:focus {
+        opacity: 0.9;
+      }
+
+      .login-trigger {
+        color: #fff;
+        cursor: pointer;
+        font-weight: 500;
+        text-decoration: underline;
+        white-space: nowrap;
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+      }
+
+      .login-trigger::before {
+        content: "👤";
+        font-size: 1rem;
+      }
+
+      .login-trigger:hover {
+        opacity: 0.9;
+      }
+
+      /* Модальное окно авторизации */
+      #login-modal {
+        position: fixed;
+        top: 0; left: 0; width: 100%; height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        display: none;
+        justify-content: center;
+        align-items: center;
+        z-index: 1000;
+        animation: fadeIn 0.3s ease-out;
+      }
+
+      #login-modal.active { display: flex; }
+
+      @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+      .modal-content {
+        background: var(--color-bg-card);
+        padding: calc(var(--space-unit) * 4);
+        border-radius: 12px;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+        width: 100%; max-width: 480px;
+        transform: scale(0.9);
+        opacity: 0;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      #login-modal.active .modal-content {
+        transform: scale(1);
+        opacity: 1;
+      }
+
+      .modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: calc(var(--space-unit) * 3);
+      }
+
+      .close-modal {
+        cursor: pointer;
+        font-size: 1.4rem;
+        color: var(--color-text-muted);
+        transition: color 0.2s;
+      }
+      .close-modal:hover { color: var(--color-danger); }
+
+      .tabs {
+        display: flex;
+        border-bottom: 2px solid #eee;
+        margin-bottom: calc(var(--space-unit) * 3);
+        background: #f9f9f9;
+        border-radius: 8px;
+        overflow: hidden;
+      }
+
+      .tab-btn {
+        padding: calc(var(--space-unit)) calc(var(--space-unit) * 2);
+        background: none; border: none;
+        color: var(--color-text-muted);
+        cursor: pointer; font-weight: 600; flex: 1; text-align: center;
+        transition: all 0.2s; position: relative;
+      }
+
+      .tab-btn::after {
+        content: ""; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+        width: 0; height: 3px; background: var(--color-primary); transition: width 0.2s;
+      }
+      .tab-btn:hover::after { width: 80%; }
+      .tab-btn.active { color: var(--color-primary); }
+      .tab-btn.active::after { width: 100%; }
+
+      .form-group {
+        margin-bottom: calc(var(--space-unit) * 2); position: relative;
+      }
+      label { display: block; margin-bottom: calc(var(--space-unit) / 2); font-weight: 500; }
+      input {
+        width: 100%; padding: calc(var(--space-unit)) calc(var(--space-unit) * 2);
+        border: 1px solid #ddd; border-radius: 8px; transition: all 0.2s; background: #fafafa;
+      }
+      input:focus { outline: none; border-color: var(--color-primary); box-shadow: 0 0 0 2px rgba(59, 89, 152, 0.1); background: white; }
+
+      .checkbox-group {
+        display: flex; align-items: flex-start; gap: calc(var(--space-unit));
+        margin-top: calc(var(--space-unit) * 2);
+      }
+      .checkbox-group input { width: auto; margin-top: calc(var(--space-unit) / 4); }
+      .checkbox-group label { font-weight: normal; margin-bottom: 0; color: var(--color-text-muted); }
+
+      button[type="submit"] {
+        width: 100%; padding: calc(var(--space-unit)) calc(var(--space-unit) * 2);
+        background: linear-gradient(135deg, var(--color-primary), var(--color-primary-hover));
+        color: #fff; border: none; border-radius: 8px; cursor: pointer;
+        font-weight: 600; transition: all 0.2s; position: relative; overflow: hidden;
+      }
+      button[type="submit"]:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(59, 89, 152, 0.2); }
+
+      main {
+        max-width: 1200px; margin: calc(var(--space-unit) * 4) auto;
+        padding: calc(var(--space-unit) * 2); background: var(--color-bg-card);
+        min-height: calc(100vh - 140px);
+      }
+
+      footer {
+        background: var(--color-footer); color: #ccc; text-align: center;
+        padding: calc(var(--space-unit) * 2); margin-top: auto;
+      }
+
+      @media (max-width: 768px) {
+        nav { flex-direction: column; align-items: center; gap: calc(var(--space-unit) * 1); margin-top: calc(var(--space-unit) * 2); }
+        h1 { font-size: 1.4rem; }
+      }
+
+      /* Стили для карточки товара */
+      .product-card {
+        background: white; border-radius: 12px; padding: calc(var(--space-unit) * 2);
+        box-shadow: 0 4px 16px rgba(0,0,0,0.06); text-align: center; max-width: 320px; margin: 0 auto;
+      }
+      .product-image-wrapper {
+        width: 100%; aspect-ratio: 4/3; overflow: hidden; border-radius: 8px; margin-bottom: calc(var(--space-unit));
+      }
+      .product-image {
+        width: 100%; height: 100%; object-fit: cover; display: block;
+      }
+      .product-title { font-size: 1.25rem; margin: 0 0 calc(var(--space-unit)) 0; }
+      .product-price { font-weight: bold; color: var(--color-primary); font-size: 1.1rem; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="header-main">
+        <h1>Мой онлайн‑магазин</h1>
+        <nav aria-label="Основное меню">
+          <a href="catalog.html">Каталог</a>
+          <a href="about.html">О нас</a>
+          <a href="contact.html">Контакты</a>
+          <a href="blog.html">Блог</a>
+          <a href="faq.html">FAQ</a>
+        </nav>
+      </div>
+      <span class="login-trigger" id="open-login">Вход / Личный кабинет</span>
+    </header>
+
+    <!-- Модальное окно -->
+    <div id="login-modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>Авторизация</h3>
+          <span class="close-modal" id="close-login">&times;</span>
+        </div>
+        <div class="tabs">
+          <button class="tab-btn active" data-tab="client">Клиент</button>
+          <button class="tab-btn" data-tab="admin">Администратор</button>
+        </div>
+
+        <form id="client-form" class="current-tab">
+          <div class="form-group">
+            <label for="client-email">Email</label>
+            <input type="email" id="client-email" placeholder="name@example.com" required>
+          </div>
+          <div class="form-group">
+            <label for="client-password">Пароль</label>
+            <input type="password" id="client-password" placeholder="Ваш пароль" required>
+          </div>
+          <button type="submit">Войти как клиент</button>
+        </form>
+
+        <form id="admin-form" class="hidden-tab" style="display: none;">
+          <div class="form-group">
+            <label for="admin-login">Логин</label>
+            <input type="text" id="admin-login" value="admin" placeholder="admin" required>
+          </div>
+          <div class="form-group">
+            <label for="admin-password">Пароль</label>
+            <input type="password" id="admin-password" value="admin" placeholder="admin" required>
+          </div>
+          <button type="submit">Войти в админ‑панель</button>
+
+          <div style="margin-top: calc(var(--space-unit) * 2);">
+            <h5 style="color: var(--color-primary);">Смена пароля</h5>
+            <div class="form-group">
+              <label for="new-password">Новый пароль</label>
+              <input type="password" id="new-password" placeholder="Новый пароль" required>
+            </div>
+            <button type="button" id="change-password-btn" style="background: transparent; color: var(--color-primary); border: 1px solid var(--color-primary); padding: calc(var(--space-unit)); border-radius: 4px;">Сменить пароль</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <main>
+      <h2>Добро пожаловать!</h2>
+      <p>Здесь вы найдёте лучшие товары по выгодным ценам.</p>
+
+      <!-- Карточка товара с рандомной картинкой -->
+      <article class="product-card">
+        <div class="product-image-wrapper">
+          <!-- Картинка подставится через JS -->
+          <img id="random-product-img" class="product-image" alt="Товар дня" src="" />
+        </div>
+        <h3 class="product-title" id="product-title">Товар дня</h3>
+        <p class="product-price" id="product-price">2 990 ₽</p>
+      </article>
+    </main>
+
+    <footer>
+      &copy; 2026 Мой онлайн‑магазин. Все права защищены.
+    </footer>
+
+    <script>
+      const modal = document.getElementById('login-modal');
+      const openBtn = document.getElementById('open-login');
+      const closeBtn = document.getElementById('close-login');
+      const tabs = document.querySelectorAll('.tab-btn');
+      const tabForms = document.querySelectorAll('.current-tab, .hidden-tab');
+
+      // Открытие/закрытие модального окна
+      openBtn.addEventListener('click', () => modal.classList.add('active'));
+      closeBtn.addEventListener('click', () => modal.classList.remove('active'));
+      window.addEventListener('click', (e) => {
+        if (e.target === modal) modal.classList.remove('active');
+      });
+
+      // Переключение вкладок Клиент/Админ
+      tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          tabs.forEach(t => t.classList.remove('active'));
+          tab.classList.add('active');
+          tabForms.forEach(f => f.style.display = 'none');
+          document.getElementById(tab.dataset.tab === 'client' ? 'client-form' : 'admin-form').style.display = 'block';
+        });
+      });
+
+      // Обработка входа клиента
+      document.getElementById('client-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = document.getElementById('client-email').value;
+        alert(`Клиент успешно вошёл: ${email}`);
+        modal.classList.remove('active');
+      });
+
+      // Обработка входа администратора
+      document.getElementById('admin-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const login = document.getElementById('admin-login').value;
+        const password =
